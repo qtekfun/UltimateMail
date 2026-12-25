@@ -65,7 +65,9 @@ class ConnectionSecurityTest {
 
     @Test
     fun `STARTTLS is required on IMAP too`() {
-        val plain = GreenMail(ServerSetup(freePort(), TEST_HOST, ServerSetup.PROTOCOL_IMAP))
+        val plain = GreenMail(
+            ServerSetup(freePort(), TEST_HOST, ServerSetup.PROTOCOL_IMAP).startTlsEnabled(false)
+        )
         plain.start()
         try {
             plain.setUser(TEST_USER, TEST_USER, TEST_PASSWORD)

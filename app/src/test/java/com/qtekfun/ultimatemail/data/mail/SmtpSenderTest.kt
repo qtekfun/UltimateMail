@@ -141,7 +141,9 @@ class SmtpSenderTest {
 
     @Test
     fun `STARTTLS is required, so a server without it is refused and gets no mail or password`() {
-        val plain = GreenMail(ServerSetup(freePort(), TEST_HOST, ServerSetup.PROTOCOL_SMTP))
+        val plain = GreenMail(
+            ServerSetup(freePort(), TEST_HOST, ServerSetup.PROTOCOL_SMTP).startTlsEnabled(false)
+        )
         plain.start()
         try {
             val port = plain.smtp.port

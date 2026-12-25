@@ -157,6 +157,7 @@ private fun RecipientKind.labelRes() = when (this) {
     RecipientKind.BCC -> R.string.composer_bcc
 }
 
+@Suppress("DEPRECATION") // Moving to TextFieldState means moving the form's state too.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RecipientChips(
