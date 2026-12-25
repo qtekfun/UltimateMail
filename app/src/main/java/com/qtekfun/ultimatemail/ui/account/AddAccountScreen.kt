@@ -333,6 +333,7 @@ private fun ErrorText(text: String) {
     )
 }
 
+@Suppress("DEPRECATION") // Moving to TextFieldState means moving the form's state too.
 @Composable
 internal fun FormTextField(
     value: String,

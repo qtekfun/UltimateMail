@@ -114,6 +114,7 @@ internal fun BackupProgress(text: String) {
 }
 
 /** A text field for a passphrase: hidden, no suggestions, and the text never leaves the screen. */
+@Suppress("DEPRECATION") // Moving to TextFieldState means moving the form's state too.
 @Composable
 internal fun PassphraseField(
     label: String,
